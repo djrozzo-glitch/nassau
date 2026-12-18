@@ -11,11 +11,11 @@ function info(message,ms=4500){
  clearTimeout(timer);$('hint').textContent=message;$('hint').hidden=false
  timer=setTimeout(()=>$('hint').hidden=true,ms)
 }
-function help(){info(inPhoto?'Стрелки листают кадры. Нажмите «Гулять в 3D», чтобы войти в квартиру.':matchMedia('(pointer:coarse)').matches?'Слева джойстик для ходьбы. Ведите пальцем по комнате, чтобы осмотреться.':'WASD или стрелки — идти · Потяните мышью, чтобы осмотреться · M — план · F — фото')}
+function help(){info(inPhoto?'Стрелки листают кадры. Нажмите «Гулять в 3D», чтобы войти в квартиру.':matchMedia('(pointer:coarse)').matches?'Слева джойстик для ходьбы. Ведите пальцем по комнате, чтобы осмотреться.':'WASD или стрелки — идти · Потяните мышью, чтобы осмотреться · M — план · F — рендер')}
 function label(){
  $('sceneTitle').textContent=views[idx][0]
  $('number').textContent=pad(idx)+' / 09  ·  '+(inPhoto?'Визуализация':'Прогулка')
- $('toggle').textContent=inPhoto?'Гулять в 3D':'Смотреть фото'
+ $('toggle').textContent=inPhoto?'Гулять в 3D':'Рендер'
 }
 function stop(){keys.clear();sx=sy=0;drag=joy=null;stick.firstElementChild.style.transform=''}
 function jump(i){
@@ -74,17 +74,17 @@ function showPlan(){
  const c=$('plan').getContext('2d')
  c.setTransform(1,0,0,1,34,36);c.clearRect(-34,-36,1300,740)
  c.fillStyle='#efe5d3';c.fillRect(0,0,1232,668)
- c.fillStyle='#deded2';c.fillRect(379,0,352,241);c.fillRect(732,0,206,227)
+ c.fillStyle='#deded2';c.fillRect(379,0,352,135);c.fillRect(732,0,206,227)
  c.fillStyle='#cab495';for(const r of furniture)c.fillRect(...r)
  c.fillStyle=c.strokeStyle='#403c30';c.lineWidth=13;c.strokeRect(0,0,1232,668)
- for(const r of walls)c.fillRect(...r)
+ for(const r of walls)if(r[0]!==592)c.fillRect(...r);c.fillRect(592,130,7,111);c.fillRect(565,241,167,12);c.fillRect(723,130,9,119)
  c.fillStyle='#797464';c.font='24px Arial';c.textAlign='center';c.fillText('Лестница',548,77)
  views.forEach(([name,x,z],i)=>{
  c.fillStyle=i===idx?'#a14327':'#43392f';c.beginPath();c.arc(x,z,24,0,7);c.fill()
  c.fillStyle='white';c.font='bold 22px Arial';c.fillText(pad(i),x,z+8)
  $('choices').children[i].classList.toggle('active',i===idx)
  })
- c.translate(p.x,p.z);c.rotate(yaw);c.fillStyle='#17786c';c.strokeStyle='#fff';c.lineWidth=3
+ c.fillStyle='#387989';for(const r of [[0,295,10,129],[0,461,10,131],[1222,325,10,74]])c.fillRect(...r);c.strokeStyle='#387989';c.lineWidth=4;c.setLineDash([9,7]);for(const r of [[159,16,74,36],[608,424,77,74]])c.strokeRect(...r);c.setLineDash([]);c.translate(p.x,p.z);c.rotate(yaw);c.fillStyle='#17786c';c.strokeStyle='#fff';c.lineWidth=3
  c.beginPath();c.moveTo(0,-53);c.lineTo(15,-25);c.lineTo(-15,-25);c.closePath();c.fill();c.stroke()
  map.showModal()
 }

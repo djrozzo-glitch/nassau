@@ -40,7 +40,7 @@ void main(){
  vec3 X=vec3(11,0,0),Y=X.yxz,Z=X.yzx;
  float ao=occ(a)*.32+(occ(a+X)+occ(a-X)+occ(a+Y)+occ(a-Y)+occ(a+Z)+occ(a-Z))*.083;
  ao+=.07*(occ(b+X*2.)+occ(b-X*2.)+occ(b+Y*2.)+occ(b-Y*2.)+occ(b+Z*2.)+occ(b-Z*2.));
- float light=.69+.12*n.y+.09*dot(n,normalize(vec3(-1.,1.,-.3)))+.37*pool(vec3(43,150,430),vec3(310,220,265))+.34*pool(vec3(211,148,37),vec3(150,160,130))+.34*pool(vec3(1165,153,374),vec3(170,170,170))+.24*pool(vec3(754,191,350),vec3(220,190,180));
+ float light=.69+.12*n.y+.09*dot(n,normalize(vec3(-1.,1.,-.3)))+.37*pool(vec3(43,150,430),vec3(310,220,265))+.34*pool(vec3(196,148,37),vec3(150,160,130))+.34*pool(vec3(1165,153,374),vec3(170,170,170))+.24*pool(vec3(754,191,350),vec3(220,190,180));
  vec2 win=vec2(P.z-.36*P.x,P.y+.54*P.x);
  float sun=(pane(win,vec2(359.,159.),vec2(62.,92.))+pane(win,vec2(527.,159.),vec2(62.,92.)))*max(0.,dot(n,normalize(vec3(-1.,.54,-.36))))*(.42+.58*noise(win*.076));
  vec3 lit=al*vec3(1.,.976,.954)*light*(1.-.56*min(ao,.98));
