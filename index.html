@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nassau 61B · Den Haag</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#241d16;color:#fff9ed;font:15px Arial,sans-serif;overflow:hidden;user-select:none}button{font:inherit;cursor:pointer;color:inherit;border:0;background:none;min-height:44px;padding:0 15px;border-radius:30px}button:hover,button:focus-visible{background:#ffffff30}button:active{transform:scale(.97)}[hidden]{display:none!important}
+#world,#still,.veil{position:fixed;inset:0;width:100%;height:100%;touch-action:none}#world{cursor:grab}#world:active{cursor:grabbing}#still{object-fit:contain;background:#191511}.veil{pointer-events:none;background:linear-gradient(#1b140e77,transparent 23%,transparent 65%,#140d08b8)}
+header,footer{display:flex;position:fixed;left:4%;right:4%;justify-content:space-between;align-items:center;gap:14px}header{top:max(24px,env(safe-area-inset-top))}footer{bottom:max(28px,env(safe-area-inset-bottom));align-items:end}
+.brand{font:italic 32px Georgia;letter-spacing:-1.4px;text-shadow:0 1px 14px #35281b88}
+small{display:block;font:10px Arial;letter-spacing:2.5px;text-transform:uppercase;margin-top:5px}.glass{background:#211c17b8;border:1px solid #fff3;border-radius:28px;backdrop-filter:blur(16px);display:flex;align-items:center;padding:3px}
+#sceneTitle{font:clamp(28px,4vw,60px) Georgia;letter-spacing:-1.2px;margin:9px 0 0}.primary{background:#fff8e9;color:#35291d;padding-inline:24px}.primary:hover,.primary:focus-visible{background:white}
+#hint{position:fixed;top:17%;left:50%;transform:translateX(-50%);background:#20190ecc;text-align:center;padding:13px 22px;border-radius:15px;pointer-events:none;max-width:90%;width:max-content;line-height:1.55}
+#map{width:min(720px,94vw);max-height:88dvh;border:0;color:#36291e;background:#f9f4e9;border-radius:22px;padding:24px;box-shadow:0 16px 70px #0005}#map::backdrop{background:#170d0780;backdrop-filter:blur(6px)}.row{display:flex;justify-content:space-between;align-items:center;font:26px Georgia}#plan{display:block;width:100%;margin:12px auto}#choices{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}#choices button{text-align:left;border-radius:8px;font-size:14px}#choices button:hover,#choices .active{background:#e8dfcd}#choices b{font:italic 15px Georgia;color:#944028;margin-right:8px}
+#stick{display:none;position:fixed;left:6%;bottom:132px;width:114px;height:114px;border-radius:100%;background:#291e164a;border:1px solid #fff8;touch-action:none}#stick i{display:block;background:#fffae9cf;width:44px;height:44px;border-radius:50%;margin:34px}
+@media(pointer:coarse){#stick{display:block}}
+@media(max-width:680px){header{top:max(14px,env(safe-area-inset-top))}.brand{font-size:24px}button{font-size:13px;padding:0 10px}.primary{padding:0 16px}footer{flex-direction:column;align-items:flex-start;bottom:max(16px,env(safe-area-inset-bottom));gap:10px}footer .glass{align-self:center}#sceneTitle{font-size:28px}#map{padding:13px}#choices{grid-template-columns:1fr 1fr}#choices button{padding:0 5px}#stick{bottom:160px}#still{object-fit:contain}small{font-size:9px;letter-spacing:1.5px}}
+@media(max-height:500px){#stick{bottom:100px;scale:.78}#sceneTitle{font-size:22px}#hint{top:24%;font-size:12px}}
+</style>
+<canvas id="world"></canvas><img id="still" src="photos/1.jpg" alt="Визуализация квартиры"><div class="veil"></div>
+<header><div class="brand">Nassau 61B<small>Den Haag</small></div><div class="glass"><button id="layout">План</button><button id="help" aria-label="Управление">?</button><button id="full" aria-label="Полный экран">⛶</button></div></header>
+<div id="hint" hidden></div><div id="stick" hidden><i></i></div>
+<footer><div><small id="number">01 / 09 · Визуализация</small><h1 id="sceneTitle">Общий вид</h1></div>
+<div class="glass"><button id="prev" aria-label="Назад">←</button><button id="toggle" class="primary">Гулять в 3D</button><button id="next" aria-label="Дальше">→</button></div></footer>
+<dialog id="map"><div class="row">План квартиры<button id="closeMap" aria-label="Закрыть">×</button></div><canvas id="plan" width="1300" height="740"></canvas><div id="choices"></div></dialog>
+<script type="module" src="main.mjs"></script>
+</html>
